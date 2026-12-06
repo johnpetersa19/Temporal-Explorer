@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+
+language: pt-BR
+tone_instructions: "Revisões rigorosas, objetivas e baseadas em evidências. Priorize bugs reais, regressões, segurança, concorrência, recursos e desempenho. Não especule nem aprove riscos. Todo achado deve incluir local, impacto, causa, reprodução, correção e teste."
+
+reviews:
+  profile: chill
+  path_instructions:
+    - path: "src/**/*.rs"
+      instructions: |
+        Revise esta implementação Rust/GTK4 com foco em bugs reais e regressões.
+        Verifique lifetimes, ownership, borrow checker, threading, callbacks assíncronos,
+        cancelamento de operações, estados compartilhados, vazamento e retenção de recursos,
+        propagação de erros e fallbacks silenciosos. Preserve as responsabilidades dos módulos,
+        principalmente history, snapshot, Git engine, operações, navegação, views e controllers.
+        Para cada achado, informe arquivo/localização, severidade/impacto, causa técnica,
+        reprodução quando possível, correção recomendada e teste necessário.
+    - path: "src/tests/**/*.rs"
+      instructions: |
+        Verifique cobertura de regressões, casos de borda, compatibilidade, concorrência,
+        limpeza de recursos e repositórios temporários. Exija testes determinísticos que
+        reproduzam a falha ou comportamento observado, não apenas compilação ou acesso a APIs.
+        Avalie nomes, fixtures e isolamento de estado entre testes.
+    - path: "src/ui/**/*.blp"
+      instructions: |
+        Revise arquivos Blueprint considerando a estrutura GTK4/Libadwaita, vinculação de
+        handlers/actions, responsividade, acessibilidade, tamanho da janela e preservação
+        da arquitetura da interface. Priorize erros de sintaxe que quebram builds, widgets
+        desconectados, ações duplicadas ou estados de UI inconsistentes. Não reporte somente
+        preferências cosméticas sem impacto funcional.
+    - path: "{Cargo.toml,Cargo.lock,meson.build,src/meson.build,data/meson.build,io.github.TemporalExplorer.json,.github/workflows/*.yml}"
+      instructions: |
+        Revise dependências, builds, empacotamento Flatpak, ferramentas Meson/Cargo e CI.
+        Priorize falhas reais de build/runtime, incompatibilidades de versão, plataformas,
+        cache incorreto, dependências não necessárias e riscos de segurança ou reproducibilidade.
+        Confirme a alteração mínima necessária e que versões ou caminhos existam no ecossistema
+        suportado. Não inferir problema apenas pela falta de uma execução local.
+    - path: "po/*.po"
+      instructions: |
+        Verifique integridade das traduções pt-BR e outras localizações, placeholders, pluralização,
+        formatos gettext e correspondência com strings da aplicação. Priorize mensagens quebradas,
+        argumentos perdidos ou traduções que alteram o significado técnico. Não reporte
+        preferências linguísticas sem impacto funcional.
